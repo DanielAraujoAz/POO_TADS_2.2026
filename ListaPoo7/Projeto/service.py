@@ -13,12 +13,20 @@ from Model.VendaDAO import VendaDAO
 from Model.Vendaitem import Vendaitem
 from Model.VendaitemDAO import VendaitemDAO
 
+from random import randint
+
 class Service:
     @staticmethod
-    def cliente_inserir(id,nome,email,fone):
-        obj = Cliente(id,nome,email,fone) 
-        dao = ClienteDAO() 
-        dao.inserir(obj)
+    def cliente_inserir(nome,email,fone):
+        fim = 0
+        id = randint(1,99999999)
+        while fim == 0:
+            if Service().cliente_listar_id(id) == None:
+                obj = Cliente(id,nome,email,fone)  
+                ClienteDAO().inserir(obj)
+                fim = 1
+            else:
+                id = randint(1,99999999)
 
     @staticmethod
     def cliente_listar():
@@ -40,9 +48,16 @@ class Service:
     #--------------------------------------------------------------    
 
     @staticmethod
-    def categoria_inserir(id,desc):
-        obj = Categoria(id, desc)
-        CategoriaDAO().inserir(obj)
+    def categoria_inserir(desc):
+        fim = 0
+        id = randint(1,99999999)
+        while fim == 0:
+            if Service().categoria_listar_id(id) == None:
+                obj = Categoria(id, desc)
+                CategoriaDAO().inserir(obj)
+                fim = 1
+            else:
+                id = randint(1,99999999)
 
     @staticmethod
     def categoria_listar():
@@ -64,10 +79,17 @@ class Service:
     #-------------------------------------------------------------- 
 
     @staticmethod
-    def produto_inserir(id ,desc, preco, estoque, id_categoria):
-        obj = Produto(id ,desc, preco, estoque, id_categoria) 
-        ProdutoDAO().inserir(obj)
-    
+    def produto_inserir(desc, preco, estoque, id_categoria):
+        fim = 0
+        id = randint(1,99999999)
+        while fim == 0:
+            if Service().produto_listar_id(id) == None:
+                obj = Produto(id ,desc, preco, estoque, id_categoria) 
+                ProdutoDAO().inserir(obj)
+                fim = 1
+            else:
+                id = randint(1,99999999)
+
     @staticmethod
     def produto_listar():
         return ProdutoDAO().listar()
@@ -88,10 +110,17 @@ class Service:
     #--------------------------------------------------------------
 
     @staticmethod
-    def venda_inserir(id ,data, carrinho, total, id_cliente):
-        obj = Venda(id ,data, carrinho, total, id_cliente) 
-        VendaDAO().inserir(obj)
-        
+    def venda_inserir(data, carrinho, total, id_cliente):
+        fim = 0
+        id = randint(1,99999999)
+        while fim == 0:
+            if Service().venda_listar_id(id) == None:        
+                obj = Venda(id ,data, carrinho, total, id_cliente) 
+                VendaDAO().inserir(obj)
+                fim = 1
+            else:
+                id = randint(1,99999999)
+    
     @staticmethod
     def venda_listar():
         return VendaDAO().listar()
@@ -112,9 +141,16 @@ class Service:
     #--------------------------------------------------------------
 
     @staticmethod
-    def vendaitem_inserir(id ,qtd, preco, id_venda, id_produto):
-        obj = Vendaitem(id ,qtd, preco, id_venda, id_produto) 
-        VendaitemDAO().inserir(obj)
+    def vendaitem_inserir(qtd, preco, id_venda, id_produto):
+        fim = 0
+        id = randint(1,99999999)
+        while fim == 0:
+            if Service().vendaitem_listar_id(id) == None:
+                obj = Vendaitem(id ,qtd, preco, id_venda, id_produto) 
+                VendaitemDAO().inserir(obj)
+                fim = 1
+            else:
+                id = randint(1,99999999)
             
     @staticmethod
     def vendaitem_listar():

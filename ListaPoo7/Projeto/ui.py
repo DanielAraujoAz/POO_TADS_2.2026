@@ -31,11 +31,10 @@ class UI:
         return int(input("16 = Ajustar Produto   | 0 = Fim: "))
     @staticmethod
     def cliente_inserir():
-        id = int(input("insira o id: "))
         nome = input("insira o nome: ")
         email = input("insira o email: ")
         fone = input("insira o telefone: ")
-        Service.cliente_inserir(id,nome,email,fone)
+        Service.cliente_inserir(nome,email,fone)
 
     @staticmethod
     def cliente_listar():
@@ -67,9 +66,8 @@ class UI:
 
     @staticmethod
     def categoria_inserir():
-        id = int(input("insira o id: "))
         desc = input("insira a descricao: ")
-        Service.categoria_inserir(id,desc)
+        Service.categoria_inserir(desc)
 
     @staticmethod
     def categoria_listar():
@@ -97,12 +95,11 @@ class UI:
 
     @staticmethod
     def produto_inserir():
-        id = int(input("insira o id: "))
         desc = input("insira a descricao: ")
         preco = int(input("insira o preço: "))
         estoque = int(input("insira o estoque: "))
         id_categoria = int(input("insira o id da categoria: "))
-        Service.produto_inserir(id,desc,preco,estoque,id_categoria)
+        Service.produto_inserir(desc,preco,estoque,id_categoria)
     
     @staticmethod
     def produto_listar():

@@ -1,0 +1,23 @@
+[
+  {
+    "id": 22981546,
+    "descricao": "cccc",
+    "preco": 10,
+    "estoque": 1,
+    "id_categoria": 60359689
+  },
+  {
+    "id": 24660180,
+    "descricao": "Ababa",
+    "preco": 101.0,
+    "estoque": 108,
+    "id_categoria": 6797585
+  },
+  {
+    "id": 79439844,
+    "descricao": "Vhan2",
+    "preco": "750000",
+    "estoque": "1",
+    "id_categoria": 60359689
+  }
+]
