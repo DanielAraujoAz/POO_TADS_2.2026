@@ -17,16 +17,20 @@ from random import randint
 
 class Service:
     @staticmethod
-    def cliente_inserir(nome,email,fone):
+    def cliente_inserir(nome,email,fone,senha):
         fim = 0
         id = randint(1,99999999)
-        while fim == 0:
-            if Service().cliente_listar_id(id) == None:
-                obj = Cliente(id,nome,email,fone)  
-                ClienteDAO().inserir(obj)
-                fim = 1
-            else:
-                id = randint(1,99999999)
+        if (Service().cliente_listar_email(email) == None):
+            while fim == 0:
+                if Service().cliente_listar_id(id) == None:
+                    obj = Cliente(id,nome,email,fone,senha)  
+                    ClienteDAO().inserir(obj)
+                    fim = 1
+                else:
+                    id = randint(1,99999999)
+            return True
+        else:
+            return False
 
     @staticmethod
     def cliente_listar():
@@ -35,10 +39,22 @@ class Service:
     @staticmethod
     def cliente_listar_id(id):
         return ClienteDAO().listar_id(id)
-    
+
     @staticmethod
-    def cliente_atualizar(id, nome, email, fone):
-        obj = Cliente(id,nome,email,fone)
+    def cliente_listar_email(email):
+        return ClienteDAO().listar_email(email)
+
+    @staticmethod
+    def cliente_validar_senha(email,senha):
+        obj = Service().cliente_listar_email(email)
+        if obj != None:
+            return obj.get_senha() == senha
+        else:
+            return False
+
+    @staticmethod
+    def cliente_atualizar(id, nome, email, fone, senha):
+        obj = Cliente(id,nome,email,fone, senha)
         ClienteDAO().atualizar(obj)
 
     @staticmethod
@@ -168,3 +184,7 @@ class Service:
     @staticmethod
     def vendaitem_excluir(id):
         VendaitemDAO().excluir(id)
+
+    #--------------------------------------------------------------
+
+

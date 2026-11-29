@@ -19,5 +19,12 @@
     "preco": "750000",
     "estoque": "1",
     "id_categoria": 60359689
+  },
+  {
+    "id": 99688874,
+    "descricao": "Monitor",
+    "preco": "800",
+    "estoque": "5",
+    "id_categoria": 79871251
   }
 ]

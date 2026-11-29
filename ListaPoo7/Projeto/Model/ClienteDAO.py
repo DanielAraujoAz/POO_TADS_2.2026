@@ -18,6 +18,11 @@ class ClienteDAO:
             if obj.get_id() == id: return obj
         return None
     
+    def listar_email(self, email):
+        for obj in self.__objetos:
+            if obj.get_email() == email: return obj
+        return None
+    
     def atualizar(self, obj):
         aux = self.listar_id (obj.get_id())
         if aux != None:
