@@ -1,5 +1,7 @@
 from Model.Venda import Venda
+import datetime
 import json
+
 class VendaDAO:
     def __init__(self):
         self.__arquivo = "vendas.json"

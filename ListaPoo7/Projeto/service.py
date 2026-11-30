@@ -126,16 +126,18 @@ class Service:
     #--------------------------------------------------------------
 
     @staticmethod
-    def venda_inserir(data, carrinho, total, id_cliente):
+    def venda_inserir(data, id_cliente):
         fim = 0
         id = randint(1,99999999)
         while fim == 0:
             if Service().venda_listar_id(id) == None:        
-                obj = Venda(id ,data, carrinho, total, id_cliente) 
+                obj = Venda(id ,data, id_cliente) 
                 VendaDAO().inserir(obj)
+                return obj
                 fim = 1
             else:
                 id = randint(1,99999999)
+        
     
     @staticmethod
     def venda_listar():
@@ -146,8 +148,8 @@ class Service:
         return VendaDAO().listar_id(id)
             
     @staticmethod
-    def venda_atualizar(id ,data, carrinho, total, id_cliente):
-        obj = Venda(id ,data, carrinho, total, id_cliente)
+    def venda_atualizar(id ,data, situacao, total, id_cliente):
+        obj = Venda(id ,data, situacao, total, id_cliente)
         VendaDAO().atualizar(obj)
         
     @staticmethod

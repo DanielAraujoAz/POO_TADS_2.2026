@@ -36,4 +36,4 @@ class Vendaitem():
         return Vendaitem(dic["id"], dic["qtd"],dic["preco"],dic["id_venda"],dic["id_produto"])
 
     def __str__(self):
-        return f"id = {self.__id} | qtd = {self.__qtd} | carrinho = {self.__preco} | id_venda = {self.__id_venda} | id_produto = {self.__id_produto}"
+        return f"id = {self.__id} | qtd = {self.__qtd} | situacao = {self.__preco} | id_venda = {self.__id_venda} | id_produto = {self.__id_produto}"

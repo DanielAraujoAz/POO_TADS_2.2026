@@ -1,7 +1,10 @@
 from Template.mantercliente import ManterClienteUI
 from Template.mantercategoria import ManterCategoriaUI
 from Template.manterproduto import ManterProdutoUI
+from Template.mantercarrinho import ManterCarrinhoUI
 from Template.loginUI import LoginUI
+from Template.perfilclienteUI import PerfilClienteUI
+
 import streamlit as st
 
 class IndexUI:
@@ -12,10 +15,9 @@ class IndexUI:
         if op == "Produtos": ManterProdutoUI.main()
 
     def menu_cliente():
-        op = st.sidebar.selectbox("Menu Cliente", ["Clientes", "Categorias", "Produtos"])
-        if op == "Clientes": ManterClienteUI.main()
-        if op == "Categorias": ManterCategoriaUI.main()
-        if op == "Produtos": ManterProdutoUI.main()
+        op = st.sidebar.selectbox("Menu Cliente", ["Meus Dados","inserir item no carrinho"])
+        if op == "Meus Dados": PerfilClienteUI.main()
+        if op == "inserir item no carrinho": ManterCarrinhoUI.main()
 
     def menu_visitante():
         op = st.sidebar.selectbox("Menu", ["Criar Conta", "Entrar"])
