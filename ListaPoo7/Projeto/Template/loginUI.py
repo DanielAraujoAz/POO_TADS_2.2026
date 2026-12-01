@@ -11,6 +11,7 @@ class LoginUI:
             if Service().cliente_validar_senha(email,senha):
                 st.success("Login feito com sucesso")
                 st.session_state["usuario_email"] = email
+                st.session_state["usuario_id"] = Service.cliente_listar_email(email).get_id()
                 st.rerun()
             else:
                 st.write("email ou senha invalida")

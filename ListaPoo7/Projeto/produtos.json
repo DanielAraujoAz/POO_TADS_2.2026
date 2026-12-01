@@ -1,30 +1,30 @@
 [
   {
-    "id": 22981546,
-    "descricao": "cccc",
-    "preco": 10,
-    "estoque": 1,
-    "id_categoria": 60359689
-  },
-  {
-    "id": 24660180,
-    "descricao": "Ababa",
-    "preco": 101.0,
-    "estoque": 108,
+    "id": 46977212,
+    "descricao": "teclado",
+    "preco": 10.0,
+    "estoque": 500.0,
     "id_categoria": 6797585
   },
   {
-    "id": 79439844,
-    "descricao": "Vhan2",
-    "preco": "750000",
-    "estoque": "1",
-    "id_categoria": 60359689
+    "id": 92670830,
+    "descricao": "mouse",
+    "preco": 8.0,
+    "estoque": 500.0,
+    "id_categoria": 6797585
   },
   {
-    "id": 99688874,
-    "descricao": "Monitor",
-    "preco": "800",
-    "estoque": "5",
-    "id_categoria": 79871251
+    "id": 62128920,
+    "descricao": "monitor",
+    "preco": 15.0,
+    "estoque": 500.0,
+    "id_categoria": 6797585
+  },
+  {
+    "id": 43775370,
+    "descricao": "Carro",
+    "preco": 1000.0,
+    "estoque": 4.0,
+    "id_categoria": 6797585
   }
 ]

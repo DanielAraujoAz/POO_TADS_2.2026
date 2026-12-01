@@ -1,11 +1,11 @@
 import datetime
 
 class Venda():
-    def __init__(self,id ,data, id_cliente):
+    def __init__(self,id ,data, situacao, total, id_cliente):
         self.set_id(id)
         self.set_data(data)
-        self.set_situacao(0)
-        self.set_total(0)
+        self.set_situacao(situacao)
+        self.set_total(total)
         self.set_id_cliente(id_cliente)
 
     def set_id(self, x):
@@ -31,11 +31,11 @@ class Venda():
         return self.__id_cliente
 
     def to_json(self):
-        return { "id":self.__id,"data":self.__data,"situacao":self.__situacao,"total":self.__total,"id_cliente":self.__id_cliente}
+        return { "id":self.__id,"data": self.__data.isoformat() if isinstance(self.__data, datetime.datetime) else self.__data,"situacao":self.__situacao,"total":self.__total,"id_cliente":self.__id_cliente}
 
     @staticmethod
     def from_json(dic):
-        return Venda(dic["id"], dic["data"],dic["situacao"],dic["total"],dic["id_cliente"])
+        return Venda(dic["id"] , datetime.datetime.fromisoformat(dic["data"]) , dic["situacao"] , dic["total"] , dic["id_cliente"])
 
     def __str__(self):
         return f"id = {self.__id} | data = {self.__data} | situacao = {self.__situacao} | total = {self.__total} | id_cliente = {self.__id_cliente}"

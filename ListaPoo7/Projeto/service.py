@@ -131,7 +131,7 @@ class Service:
         id = randint(1,99999999)
         while fim == 0:
             if Service().venda_listar_id(id) == None:        
-                obj = Venda(id ,data, id_cliente) 
+                obj = Venda(id ,data,0,0 , id_cliente) 
                 VendaDAO().inserir(obj)
                 return obj
                 fim = 1
@@ -156,6 +156,17 @@ class Service:
     def venda_excluir(id):
         VendaDAO().excluir(id)
 
+    @staticmethod
+    def atualizar_total(id):
+        total = 0
+        objto = Service.venda_listar_id(id)
+        vendaitens  = Service.vendaitem_listar()
+        for obj in vendaitens:
+            if obj.get_id_venda() == objto.get_id():
+                total = total + (obj.get_preco()*obj.get_qtd())
+        Service.venda_atualizar(id,objto.get_data(),objto.get_situacao(),total,objto.get_id_cliente())
+        return total
+            
     #--------------------------------------------------------------
 
     @staticmethod
@@ -166,6 +177,7 @@ class Service:
             if Service().vendaitem_listar_id(id) == None:
                 obj = Vendaitem(id ,qtd, preco, id_venda, id_produto) 
                 VendaitemDAO().inserir(obj)
+                Service.atualizar_total(id_venda)
                 fim = 1
             else:
                 id = randint(1,99999999)
@@ -175,7 +187,7 @@ class Service:
         return VendaitemDAO().listar()
                 
     @staticmethod
-    def venda_listar_id(id):
+    def vendaitem_listar_id(id):
         return VendaitemDAO().listar_id(id)
                 
     @staticmethod

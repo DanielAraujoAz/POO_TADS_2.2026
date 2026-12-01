@@ -47,5 +47,5 @@ class VendaDAO:
 
     def __salvar(self):
         arquivo = open(self.__arquivo, mode = "w")
-        json.dump(self.__objetos, arquivo, default= Venda.to_json, indent=2)
+        json.dump(self.__objetos, arquivo, default=lambda obj: obj.to_json(), indent=2)
         arquivo.close()

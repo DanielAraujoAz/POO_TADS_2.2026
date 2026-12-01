@@ -24,8 +24,8 @@ class ManterProdutoUI:
     def inserir():
         categorias = Service.categoria_listar()
         desc = st.text_input("Informe a descricao")
-        preco = st.text_input("Informe o preco")
-        estoque = st.text_input("Informe o estoque")
+        preco = st.number_input("Informe o preco")
+        estoque = st.number_input("Informe o estoque")
         op = st.selectbox("Categoria a que pertence", categorias)
         id_categoria = op.get_id()
         if st.button("Inserir"):

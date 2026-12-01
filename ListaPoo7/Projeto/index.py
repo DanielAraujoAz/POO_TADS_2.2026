@@ -27,6 +27,7 @@ class IndexUI:
     def sair_do_sistema():
         if st.sidebar.button("Sair"):
             del st.session_state["usuario_email"]
+            del st.session_state["usuario_id"]
             st.rerun()
   
     def sidebar():

@@ -9,9 +9,9 @@ class Vendaitem():
     def set_id(self, x):
         self.__id = x
     def set_qtd(self, x):
-        self.__qtd = x
+        self.__qtd = int(x)
     def set_preco(self,x):
-        self.__preco = x
+        self.__preco = float(x)
     def set_id_venda(self,x):
         self.__id_venda = x
     def set_id_produto(self,x):
@@ -36,4 +36,4 @@ class Vendaitem():
         return Vendaitem(dic["id"], dic["qtd"],dic["preco"],dic["id_venda"],dic["id_produto"])
 
     def __str__(self):
-        return f"id = {self.__id} | qtd = {self.__qtd} | situacao = {self.__preco} | id_venda = {self.__id_venda} | id_produto = {self.__id_produto}"
+        return f"id = {self.__id} | qtd = {self.__qtd} | preco = {self.__preco} | id_venda = {self.__id_venda} | id_produto = {self.__id_produto}"
