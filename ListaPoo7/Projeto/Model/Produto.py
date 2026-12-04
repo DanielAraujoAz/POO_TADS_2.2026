@@ -9,10 +9,13 @@ class Produto():
     def set_id(self, x):
         self.__id = x
     def set_descricao(self, x):
+        if x == None: raise ValueError("descricao nao pode ser vazia")
         self.__descricao = x
     def set_preco(self,x):
+        if x < 0: raise ValueError("preço não pode ser negativo")
         self.__preco = x
     def set_estoque(self,x):
+        if x < 0: raise ValueError("estoque não pode ser negativo")
         self.__estoque = x
     def set_id_categoria(self,x):
         self.__id_categoria = x

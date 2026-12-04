@@ -9,12 +9,15 @@ class Cliente():
     def set_id(self, x):
         self.__id = x
     def set_nome(self, x):
+        if x == None: raise ValueError("nome nao pode ser vazio")
         self.__nome = x
     def set_email(self, x):
+        if x == None: raise ValueError("email nao pode ser vazio")
         self.__email = x
     def set_fone(self, x):
         self.__fone =  x
     def set_senha(self, x):
+        if x == None: raise ValueError("senha nao pode ser vazia")
         self.__senha =  x
 
     def get_id(self) : return self.__id

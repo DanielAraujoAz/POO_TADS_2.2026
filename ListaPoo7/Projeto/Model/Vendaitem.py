@@ -9,8 +9,10 @@ class Vendaitem():
     def set_id(self, x):
         self.__id = x
     def set_qtd(self, x):
+        if x < 0: raise ValueError("quantidade não pode ser negativo")
         self.__qtd = int(x)
     def set_preco(self,x):
+        if x < 0: raise ValueError("preço não pode ser negativo")
         self.__preco = float(x)
     def set_id_venda(self,x):
         self.__id_venda = x

@@ -59,6 +59,10 @@ class Service:
 
     @staticmethod
     def cliente_excluir(id):
+        Carrinhos = Service.venda_listar()
+        for obj in Carrinhos:
+            if obj.get_id_cliente() == id:
+                raise Exception("Cliente possue vendas cadastradas")
         ClienteDAO().excluir(id)
 
     #--------------------------------------------------------------    
@@ -66,6 +70,9 @@ class Service:
     @staticmethod
     def categoria_inserir(desc):
         fim = 0
+        Categorias = Service.categoria_listar()
+        for obj in Categorias:
+            if obj.get_descricao() == desc: raise ValueError("Descrição ja existe")
         id = randint(1,99999999)
         while fim == 0:
             if Service().categoria_listar_id(id) == None:
@@ -90,6 +97,10 @@ class Service:
 
     @staticmethod
     def categoria_excluir(id):
+        produtos = Service.produto_listar()
+        for obj in produtos:
+            if obj.get_id_categoria() == id:
+                raise Exception("Categoria possue produtos cadastrados")
         CategoriaDAO().excluir(id)
 
     #-------------------------------------------------------------- 
@@ -97,6 +108,9 @@ class Service:
     @staticmethod
     def produto_inserir(desc, preco, estoque, id_categoria):
         fim = 0
+        Produtos = Service.produto_listar()
+        for obj in Produtos:
+            if obj.get_descricao() == desc: raise ValueError("Descrição ja existe")
         id = randint(1,99999999)
         while fim == 0:
             if Service().produto_listar_id(id) == None:
@@ -118,9 +132,21 @@ class Service:
     def produto_atualizar(id ,desc, preco, estoque, id_categoria):
         obj = Produto(id ,desc, preco, estoque, id_categoria)
         ProdutoDAO().atualizar(obj)
+
+    @staticmethod
+    def produto_reajustar(x):
+        if x >= 0:
+            raise ValueError("Não pode reajustar por zero ou valor negativo")
+        Produtos = Service.produto_listar()
+        for obj in Produtos:
+            obj.set_preco(obj.get_preco()*x)
     
     @staticmethod
     def produto_excluir(id):
+        Vendaitens = Service.vendaitem_listar()
+        for obj in Vendaitens:
+            if obj.get_id_produto() == id:
+                raise Exception("Produto incluido em carrinhos ou vendas")
         ProdutoDAO().excluir(id)
 
     #--------------------------------------------------------------
@@ -172,6 +198,9 @@ class Service:
     @staticmethod
     def vendaitem_inserir(qtd, preco, id_venda, id_produto):
         fim = 0
+        prod = Service.produto_listar_id(id_produto)
+        if (prod.get_estoque() < qtd) and (qtd < 1):
+            raise ValueError("quantidade negativa ou exede ao estoque")
         id = randint(1,99999999)
         while fim == 0:
             if Service().vendaitem_listar_id(id) == None:
