@@ -36,8 +36,11 @@ class ManterCarrinhoUI:
                     obj = Service.venda_inserir(datetime.datetime.today(), id_cliente)
                     st.session_state["venda_id"] = obj.get_id()
             id_venda = st.session_state["venda_id"]
-            Service.vendaitem_inserir(qtd, preco, id_venda, id_produto)
-            st.success("Produto inserido com sucesso")
+            try:
+                Service.vendaitem_inserir(qtd, preco, id_venda, id_produto)
+                st.success("Produto inserido com sucesso")
+            except ValueError as erro:
+                st.write(erro)
             time.sleep(2)
             st.rerun()
 

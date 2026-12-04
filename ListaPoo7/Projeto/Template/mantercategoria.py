@@ -24,8 +24,11 @@ class ManterCategoriaUI:
     def inserir():
         desc = st.text_input("Informe a descricao")
         if st.button("Inserir"):
-            Service.categoria_inserir(desc)
-            st.success("Categoria inserida com sucesso")
+            try:
+                Service.categoria_inserir(desc)
+                st.success("Categoria inserida com sucesso")
+            except ValueError as erro:
+                st.write(erro)
             time.sleep(2)
             st.rerun()
 
@@ -49,7 +52,10 @@ class ManterCategoriaUI:
             op = st.selectbox("Exclusão de categorias", categorias)
             if st.button("Excluir"):
                 id = op.get_id()
-                Service.categoria_excluir(id)
-                st.success("Categoria excluída com sucesso")
+                try:
+                    Service.categoria_excluir(id)
+                    st.success("Categoria excluída com sucesso")
+                except Exception as Erro:
+                    st.write(Erro)
                 time.sleep(2)
                 st.rerun()

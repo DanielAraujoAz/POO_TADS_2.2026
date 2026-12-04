@@ -6,7 +6,7 @@ class Categoria():
     def set_id(self, x):
         self.__id = x
     def set_descricao(self, x):
-        if x == None: raise ValueError("descricao nao pode ser vazia")
+        if x == "": raise ValueError("descricao nao pode ser vazia")
         self.__descricao = x
 
     def get_id(self):
