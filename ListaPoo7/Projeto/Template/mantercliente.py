@@ -58,7 +58,6 @@ class ManterClienteUI:
 
     def excluir():
         clientes = Service.cliente_listar()
-        print("1")
         if len(clientes) == 0: 
             st.write("Nenhum cliente cadastrado")
         else:
