@@ -41,11 +41,11 @@ class Venda():
         return self.__id_entregador
 
     def to_json(self):
-        return { "id":self.__id,"data": self.__data.isoformat() if isinstance(self.__data, datetime.datetime) else self.__data,"situacao":self.__situacao,"total":self.__total,"id_cliente":self.__id_cliente}
+        return { "id":self.__id,"data": self.__data.isoformat() if isinstance(self.__data, datetime.datetime) else self.__data,"situacao":self.__situacao,"total":self.__total,"id_cliente":self.__id_cliente,"situacao_entrega":self.__situacao_entrega,"id_entregador":self.__id_entregador}
 
     @staticmethod
     def from_json(dic):
-        return Venda(dic["id"] , datetime.datetime.fromisoformat(dic["data"]) , dic["situacao"] , dic["total"] , dic["id_cliente"])
+        return Venda(dic["id"] , datetime.datetime.fromisoformat(dic["data"]) , dic["situacao"] , dic["total"] , dic["id_cliente"], dic["situacao_entrega"], dic["id_entregador"])
 
     def __str__(self):
         return f"id = {self.__id} | data = {self.__data} | situacao = {self.__situacao} | total = {self.__total} | id_cliente = {self.__id_cliente}"

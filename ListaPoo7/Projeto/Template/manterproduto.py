@@ -32,10 +32,12 @@ class ManterProdutoUI:
             try:
                 Service.produto_inserir(desc, preco, estoque, id_categoria)
                 st.success("Produto inserido com sucesso")
+                time.sleep(2)
+                st.rerun()
             except ValueError as erro:
                 st.write(erro)
-            time.sleep(2)
-            st.rerun()
+                time.sleep(2)
+                st.rerun()
 
     def atualizar():
         produtos = Service.produto_listar()
@@ -65,7 +67,9 @@ class ManterProdutoUI:
                     id = op.get_id()
                     Service.produto_excluir(id)
                     st.success("Produto excluído com sucesso")
+                    time.sleep(2)
+                    st.rerun()
                 except Exception as erro:
                     st.write(erro)
-                time.sleep(2)
-                st.rerun()
+                    time.sleep(2)
+                    st.rerun()

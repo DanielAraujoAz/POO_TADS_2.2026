@@ -30,10 +30,10 @@ class ManterCarrinhoUI:
                             st.session_state["venda_id"] = obj.get_id()
                             break
                     if "venda_id" not in st.session_state:
-                        obj = Service.venda_inserir(datetime.datetime.today(), id_cliente,0,0) 
+                        obj = Service.venda_inserir(datetime.datetime.today(), id_cliente) 
                         st.session_state["venda_id"] = obj.get_id()
                 else:                    
-                    obj = Service.venda_inserir(datetime.datetime.today(), id_cliente,0,0)
+                    obj = Service.venda_inserir(datetime.datetime.today(), id_cliente)
                     st.session_state["venda_id"] = obj.get_id()
             id_venda = st.session_state["venda_id"]
             try:
@@ -41,8 +41,8 @@ class ManterCarrinhoUI:
                 st.success("Produto inserido com sucesso")
             except ValueError as erro:
                 st.write(erro)
-            time.sleep(2)
-            st.rerun()
+                time.sleep(2)
+                st.rerun()
 
     def comprar():
         if "venda_id" not in st.session_state:
@@ -50,7 +50,7 @@ class ManterCarrinhoUI:
         vendaitens = Service.vendaitem_listar()
         if st.button("Comprar carrinho"):
             obj = Service.venda_listar_id(st.session_state["venda_id"])
-            Service.venda_atualizar(obj.get_id(),obj.get_data(),1,Service.atualizar_total(obj.get_id()),obj.get_id_cliente())
+            Service.venda_atualizar(obj.get_id(),obj.get_data(),1,Service.atualizar_total(obj.get_id()),obj.get_id_cliente(),obj.get_situacao_entrega(),obj.get_id_entregador())
             del st.session_state["venda_id"]
          
     def remover():
@@ -67,8 +67,8 @@ class ManterCarrinhoUI:
                 st.rerun()
         except Exception as erro:
             st.write(erro)
-        time.sleep(2)
-        st.rerun()  
+            time.sleep(2)
+            st.rerun()  
 
     def lista_compras():
         compras = Service.venda_listar()

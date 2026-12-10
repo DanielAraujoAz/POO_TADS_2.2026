@@ -31,10 +31,13 @@ class ManterCarrinhoEntregadorUI:
         for obj in Lista:
             if (obj.get_id_entregador() == st.session_state["usuario_id"]) and (obj.get_situacao_entrega() == 0):
                 Entregas.append(obj)
-        op = st.selectbox("Entrega a ser confirmada")
-        if st.button("Confirmar Entrega"):
-            id = op.get_id()
-            Service.venda_atualizar(id,op.get_data(),op.get_situacao(),op.get_total(),op.get_id_cliente(),1,op.get_id_entregador())
-            st.success("Venda confirmada")
-            time.sleep(2)
-            st.rerun()
+        if len(Entregas) == 0:
+            st.write("Nenhuma entrega a ser realizada")
+        else:
+            op = st.selectbox("Entrega a ser confirmada", Entregas)
+            if st.button("Confirmar Entrega"):
+                id = op.get_id()
+                Service.venda_atualizar(id,op.get_data(),op.get_situacao(),op.get_total(),op.get_id_cliente(),1,op.get_id_entregador())
+                st.success("Venda confirmada")
+                time.sleep(2)
+                st.rerun()

@@ -14,7 +14,7 @@ class ManterEntregadorUI:
         with tab5: ManterEntregadorUI.distribuir_entrega()
 
     def listar():
-        Entregadores = Service.Entregador_listar()
+        Entregadores = Service.entregador_listar()
         if len(Entregadores) == 0: st.write("Nenhum Entregador cadastrado")
         else:
             list_dic = []
@@ -29,15 +29,15 @@ class ManterEntregadorUI:
         senha = st.text_input("Informe a senha", type="password")
         if st.button("Inserir"):
             try:
-                Service.Entregador_inserir(nome, email, fone, senha)
+                Service.entregador_inserir(nome, email, fone, senha)
                 st.success("Entregador inserido com sucesso")
             except ValueError as erro:
                 st.write(erro)
-            time.sleep(2)
-            st.rerun()
+                time.sleep(2)
+                st.rerun()
 
     def atualizar():
-        Entregadors = Service.Entregador_listar()
+        Entregadors = Service.entregador_listar()
         if len(Entregadors) == 0: st.write("Nenhum Entregador cadastrado")
         else:
             op = st.selectbox("Atualização de Entregadores", Entregadors)
@@ -48,33 +48,33 @@ class ManterEntregadorUI:
             try:
                 if st.button("Atualizar"):
                     id = op.get_id()
-                    Service.Entregador_atualizar(id, nome, email, fone, senha)
+                    Service.entregador_atualizar(id, nome, email, fone, senha)
                     st.success("Entregador atualizado com sucesso")
                     time.sleep(2)
                     st.rerun()
             except Exception as erro:
                 st.write(erro)
-            time.sleep(2)
-            st.rerun()
+                time.sleep(2)
+                st.rerun()
 
     def excluir():
-        Entregadores = Service.Entregador_listar()
+        Entregadores = Service.entregador_listar()
         if len(Entregadores) == 0: st.write("Nenhum Entregador cadastrado")
         else:
             op = st.selectbox("Exclusão de Entregadors", Entregadores)
             if st.button("Excluir"):
                 try:
                     id = op.get_id()
-                    Service.Entregador_excluir(id)
+                    Service.entregador_excluir(id)
                     st.success("Entregador excluído com sucesso")
                 except Exception as erro:
                     st.write(erro)
-                time.sleep(2)
-                st.rerun()
+                    time.sleep(2)
+                    st.rerun()
 
     def distribuir_entrega():
         Lista = Service.venda_listar()
-        Entregadores = Service.Entregador_listar()
+        Entregadores = Service.entregador_listar()
         Entregas = []
         for obj in Lista:
             if obj.get_situacao_entrega() == 0:

@@ -31,7 +31,7 @@ class IndexUI:
         if op == "Entrar Entregador": LoginUI.login_entregador()
 
     def menu_entregador():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados","Visualizar Entregas","Confirmar Entregas"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados","Entregas"])
         if op == "Meus Dados": PerfilEntregadorUI.main()
         if op == "Entregas": ManterCarrinhoEntregadorUI.main()
 
@@ -48,10 +48,12 @@ class IndexUI:
             IndexUI.menu_visitante()
         else:
             admin = st.session_state["usuario_email"] == "admin"
-            print(1)
-            if admin: IndexUI.menu_admin()
+            if admin:
+                IndexUI.menu_admin()
+            elif st.session_state["usuario_tipo"] == "Entregador": IndexUI.menu_entregador()
             else: IndexUI.menu_cliente()
             IndexUI.sair_do_sistema()
+
 
 
     def main():

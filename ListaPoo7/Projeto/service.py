@@ -111,12 +111,12 @@ class Service:
     #-------------------------------------------------------------- 
 
     @staticmethod
-    def Entregador_inserir(nome,email,fone,senha):
+    def entregador_inserir(nome,email,fone,senha):
         fim = 0
         id = randint(1,99999999)
-        if (Service().Entregador_listar_email(email) == None):
+        if (Service().entregador_listar_email(email) == None):
             while fim == 0:
-                if Service().Entregador_listar_id(id) == None:
+                if Service().entregador_listar_id(id) == None:
                     obj = Entregador(id,nome,email,fone,senha)  
                     EntregadorDAO().inserir(obj)
                     fim = 1
@@ -127,34 +127,34 @@ class Service:
             return False
 
     @staticmethod
-    def Entregador_listar():
+    def entregador_listar():
         return EntregadorDAO().listar()
     
     @staticmethod
-    def Entregador_listar_id(id):
+    def entregador_listar_id(id):
         return EntregadorDAO().listar_id(id)
 
     @staticmethod
-    def Entregador_listar_email(email):
+    def entregador_listar_email(email):
         return EntregadorDAO().listar_email(email)
 
     @staticmethod
-    def Entregador_validar_senha(email,senha):
-        obj = Service().Entregador_listar_email(email)
+    def entregador_validar_senha(email,senha):
+        obj = Service().entregador_listar_email(email)
         if obj != None:
             return obj.get_senha() == senha
         else:
             return False
 
     @staticmethod
-    def Entregador_atualizar(id, nome, email, fone, senha):
-        if (Service().Entregador_listar_email(email) != None) and (Service().Entregador_listar_email(email).get_id() != id):
+    def entregador_atualizar(id, nome, email, fone, senha):
+        if (Service().entregador_listar_email(email) != None) and (Service().entregador_listar_email(email).get_id() != id):
             raise Exception("email ja existe")
         obj = Entregador(id,nome,email,fone, senha)
         EntregadorDAO().atualizar(obj)
 
     @staticmethod
-    def Entregador_excluir(id):
+    def entregador_excluir(id):
         Carrinhos = Service.venda_listar()
         for obj in Carrinhos:
             if obj.get_id_entregador() == id:
@@ -248,7 +248,7 @@ class Service:
         for obj in vendaitens:
             if obj.get_id_venda() == objto.get_id():
                 total = total + (obj.get_preco()*obj.get_qtd())
-        Service.venda_atualizar(id,objto.get_data(),objto.get_situacao(),total,objto.get_id_cliente())
+        Service.venda_atualizar(id,objto.get_data(),objto.get_situacao(),total,objto.get_id_cliente(),objto.get_situacao_entrega(),objto.get_id_entregador())
         return total
             
     #--------------------------------------------------------------
@@ -284,7 +284,8 @@ class Service:
             
     @staticmethod
     def vendaitem_excluir(id):
-        if Service.venda_listar_id(id).get_situacao() == 1:
+        idv = Service.vendaitem_listar_id(id).get_id_venda()
+        if Service.venda_listar_id(idv).get_situacao() == 1:
             raise Exception("item incluido em uma compra")
         VendaitemDAO().excluir(id)
 

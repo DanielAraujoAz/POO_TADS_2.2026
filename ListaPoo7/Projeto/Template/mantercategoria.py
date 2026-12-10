@@ -57,5 +57,5 @@ class ManterCategoriaUI:
                     st.success("Categoria excluída com sucesso")
                 except Exception as Erro:
                     st.write(Erro)
-                time.sleep(2)
-                st.rerun()
+                    time.sleep(2)
+                    st.rerun()

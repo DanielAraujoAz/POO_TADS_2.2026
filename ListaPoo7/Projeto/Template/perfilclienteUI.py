@@ -19,5 +19,5 @@ class PerfilClienteUI:
                 st.rerun()
         except Exception as erro:
             st.write(erro)
-        time.sleep(2)
-        st.rerun()
+            time.sleep(2)
+            st.rerun()

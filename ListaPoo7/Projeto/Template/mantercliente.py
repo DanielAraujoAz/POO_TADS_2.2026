@@ -32,8 +32,8 @@ class ManterClienteUI:
                 st.success("Cliente inserido com sucesso")
             except ValueError as erro:
                 st.write(erro)
-            time.sleep(2)
-            st.rerun()
+                time.sleep(2)
+                st.rerun()
 
     def atualizar():
         clientes = Service.cliente_listar()
@@ -53,8 +53,8 @@ class ManterClienteUI:
                     st.rerun()
             except Exception as erro:
                 st.write(erro)
-            time.sleep(2)
-            st.rerun()
+                time.sleep(2)
+                st.rerun()
 
     def excluir():
         clientes = Service.cliente_listar()
@@ -70,5 +70,5 @@ class ManterClienteUI:
                     st.success("Cliente excluído com sucesso")
                 except Exception as erro:
                     st.write(erro)
-                time.sleep(2)
-                st.rerun()
+                    time.sleep(2)
+                    st.rerun()
