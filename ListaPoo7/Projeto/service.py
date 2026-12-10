@@ -4,6 +4,9 @@ from Model.ClienteDAO import ClienteDAO
 from Model.Categoria import Categoria
 from Model.CategoriaDAO import CategoriaDAO
 
+from Model.Entregador import Entregador
+from Model.EntregadorDAO import EntregadorDAO
+
 from Model.Produto import Produto
 from Model.ProdutoDAO import ProdutoDAO
 
@@ -54,6 +57,8 @@ class Service:
 
     @staticmethod
     def cliente_atualizar(id, nome, email, fone, senha):
+        if (Service().cliente_listar_email(email) != None) and (Service().cliente_listar_email(email).get_id() != id):
+            raise Exception("email ja existe")
         obj = Cliente(id,nome,email,fone, senha)
         ClienteDAO().atualizar(obj)
 
@@ -102,6 +107,59 @@ class Service:
             if obj.get_id_categoria() == id:
                 raise Exception("Categoria possue produtos cadastrados")
         CategoriaDAO().excluir(id)
+
+    #-------------------------------------------------------------- 
+
+    @staticmethod
+    def Entregador_inserir(nome,email,fone,senha):
+        fim = 0
+        id = randint(1,99999999)
+        if (Service().Entregador_listar_email(email) == None):
+            while fim == 0:
+                if Service().Entregador_listar_id(id) == None:
+                    obj = Entregador(id,nome,email,fone,senha)  
+                    EntregadorDAO().inserir(obj)
+                    fim = 1
+                else:
+                    id = randint(1,99999999)
+            return True
+        else:
+            return False
+
+    @staticmethod
+    def Entregador_listar():
+        return EntregadorDAO().listar()
+    
+    @staticmethod
+    def Entregador_listar_id(id):
+        return EntregadorDAO().listar_id(id)
+
+    @staticmethod
+    def Entregador_listar_email(email):
+        return EntregadorDAO().listar_email(email)
+
+    @staticmethod
+    def Entregador_validar_senha(email,senha):
+        obj = Service().Entregador_listar_email(email)
+        if obj != None:
+            return obj.get_senha() == senha
+        else:
+            return False
+
+    @staticmethod
+    def Entregador_atualizar(id, nome, email, fone, senha):
+        if (Service().Entregador_listar_email(email) != None) and (Service().Entregador_listar_email(email).get_id() != id):
+            raise Exception("email ja existe")
+        obj = Entregador(id,nome,email,fone, senha)
+        EntregadorDAO().atualizar(obj)
+
+    @staticmethod
+    def Entregador_excluir(id):
+        Carrinhos = Service.venda_listar()
+        for obj in Carrinhos:
+            if obj.get_id_entregador() == id:
+                raise Exception("Entregador possue vendas cadastradas")
+        EntregadorDAO().excluir(id)
 
     #-------------------------------------------------------------- 
 
@@ -157,7 +215,7 @@ class Service:
         id = randint(1,99999999)
         while fim == 0:
             if Service().venda_listar_id(id) == None:        
-                obj = Venda(id ,data,0,0 , id_cliente) 
+                obj = Venda(id ,data,0,0 , id_cliente,0,0) 
                 VendaDAO().inserir(obj)
                 return obj
                 fim = 1
@@ -174,8 +232,8 @@ class Service:
         return VendaDAO().listar_id(id)
             
     @staticmethod
-    def venda_atualizar(id ,data, situacao, total, id_cliente):
-        obj = Venda(id ,data, situacao, total, id_cliente)
+    def venda_atualizar(id ,data, situacao, total, id_cliente, situacao_entrega, id_entregador):
+        obj = Venda(id ,data, situacao, total, id_cliente, situacao_entrega, id_entregador)
         VendaDAO().atualizar(obj)
         
     @staticmethod
@@ -226,6 +284,8 @@ class Service:
             
     @staticmethod
     def vendaitem_excluir(id):
+        if Service.venda_listar_id(id).get_situacao() == 1:
+            raise Exception("item incluido em uma compra")
         VendaitemDAO().excluir(id)
 
     #--------------------------------------------------------------

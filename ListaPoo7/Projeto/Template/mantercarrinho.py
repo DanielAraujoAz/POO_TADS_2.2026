@@ -30,10 +30,10 @@ class ManterCarrinhoUI:
                             st.session_state["venda_id"] = obj.get_id()
                             break
                     if "venda_id" not in st.session_state:
-                        obj = Service.venda_inserir(datetime.datetime.today(), id_cliente) 
+                        obj = Service.venda_inserir(datetime.datetime.today(), id_cliente,0,0) 
                         st.session_state["venda_id"] = obj.get_id()
                 else:                    
-                    obj = Service.venda_inserir(datetime.datetime.today(), id_cliente)
+                    obj = Service.venda_inserir(datetime.datetime.today(), id_cliente,0,0)
                     st.session_state["venda_id"] = obj.get_id()
             id_venda = st.session_state["venda_id"]
             try:
@@ -58,12 +58,17 @@ class ManterCarrinhoUI:
             st.write("carrinho não existe")
         vendaitens = Service.vendaitem_listar()
         op = st.selectbox("Exclusão de itens no carrinho", vendaitens)
-        if st.button("Excluir"):
-            id = op.get_id()
-            Service.vendaitem_excluir(id)
-            st.success("Item no carrinho excluído com sucesso")
-            time.sleep(2)
-            st.rerun()        
+        try:
+            if st.button("Excluir"):
+                id = op.get_id()
+                Service.vendaitem_excluir(id)
+                st.success("Item no carrinho excluído com sucesso")
+                time.sleep(2)
+                st.rerun()
+        except Exception as erro:
+            st.write(erro)
+        time.sleep(2)
+        st.rerun()  
 
     def lista_compras():
         compras = Service.venda_listar()

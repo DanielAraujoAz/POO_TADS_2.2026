@@ -10,9 +10,14 @@ class PerfilClienteUI:
         email = st.text_input("Novo e-mail", op.get_email())
         fone = st.text_input("Novo fone", op.get_fone())
         senha = st.text_input("Nova senha", op.get_senha(), type="password")
-        if st.button("Atualizar"):
-            id = op.get_id()
-            Service.cliente_atualizar(id, nome, email, fone, senha)
-            st.success("Cliente atualizado com sucesso")
-            time.sleep(2)
-            st.rerun()  
+        try:
+            if st.button("Atualizar"):
+                id = op.get_id()
+                Service.cliente_atualizar(id, nome, email, fone, senha)
+                st.success("Cliente atualizado com sucesso")
+                time.sleep(2)
+                st.rerun()
+        except Exception as erro:
+            st.write(erro)
+        time.sleep(2)
+        st.rerun()

@@ -1,12 +1,14 @@
 import datetime
 
 class Venda():
-    def __init__(self,id ,data, situacao, total, id_cliente):
+    def __init__(self,id ,data, situacao, total, id_cliente, situacao_entrega, id_entregador):
         self.set_id(id)
         self.set_data(data)
         self.set_situacao(situacao)
         self.set_total(total)
         self.set_id_cliente(id_cliente)
+        self.set_situacao_entrega(situacao_entrega)
+        self.set_id_entregador(id_entregador)
 
     def set_id(self, x):
         self.__id = x
@@ -18,6 +20,10 @@ class Venda():
         self.__total = x
     def set_id_cliente(self,x):
         self.__id_cliente = x
+    def set_situacao_entrega(self,x):
+        self.__situacao_entrega = x
+    def set_id_entregador(self, x):
+        self.__id_entregador = x
 
     def get_id(self):
         return self.__id
@@ -29,6 +35,10 @@ class Venda():
         return self.__total
     def get_id_cliente(self,):
         return self.__id_cliente
+    def get_situacao_entrega(self):
+        return self.__situacao_entrega
+    def get_id_entregador(self):
+        return self.__id_entregador
 
     def to_json(self):
         return { "id":self.__id,"data": self.__data.isoformat() if isinstance(self.__data, datetime.datetime) else self.__data,"situacao":self.__situacao,"total":self.__total,"id_cliente":self.__id_cliente}
