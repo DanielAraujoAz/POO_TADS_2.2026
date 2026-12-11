@@ -12,11 +12,12 @@ import streamlit as st
 
 class IndexUI:
     def menu_admin():
-        op = st.sidebar.selectbox("Menu Admin", ["Clientes", "Categorias", "Produtos", "Entregador"])
+        op = st.sidebar.selectbox("Menu Admin", ["Clientes", "Categorias", "Produtos", "Entregador","Visualizar Vendas"])
         if op == "Clientes": ManterClienteUI.main()
         if op == "Categorias": ManterCategoriaUI.main()
         if op == "Produtos": ManterProdutoUI.main()
         if op == "Entregador": ManterEntregadorUI.main()
+        if op == "Visualizar Vendas": ManterCarrinhoUI.listar_vendas_admin()
 
     def menu_cliente():
         op = st.sidebar.selectbox("Menu Cliente", ["Meus Dados","inserir item no carrinho"])

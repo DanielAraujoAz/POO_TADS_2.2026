@@ -90,4 +90,14 @@ class ManterCarrinhoUI:
                 if (obj.get_situacao() != 1) and (obj.get_id_cliente() == st.session_state["usuario_id"]):
                     list_dic.append(obj.to_json())
             df = pd.DataFrame(list_dic)
-            st.dataframe(df)                  
+            st.dataframe(df)
+
+    def listar_vendas_admin():
+        compras = Service.venda_listar()
+        if len(compras) == 0: st.write("Nenhuma venda cadastrada")
+        else:
+            list_dic = []
+            for obj in compras:
+                list_dic.append(obj.to_json())
+            df = pd.DataFrame(list_dic)
+            st.dataframe(df)               

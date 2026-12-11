@@ -25,5 +25,14 @@
     "id_cliente": 97438258,
     "situacao_entrega": 1,
     "id_entregador": 89177435
+  },
+  {
+    "id": 2101933,
+    "data": "2026-12-11T00:00:23.339653",
+    "situacao": 0,
+    "total": 40.0,
+    "id_cliente": 97438258,
+    "situacao_entrega": 0,
+    "id_entregador": 0
   }
 ]
