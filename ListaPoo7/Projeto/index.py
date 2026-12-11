@@ -20,7 +20,8 @@ class IndexUI:
         if op == "Visualizar Vendas": ManterCarrinhoUI.listar_vendas_admin()
 
     def menu_cliente():
-        op = st.sidebar.selectbox("Menu Cliente", ["Meus Dados","inserir item no carrinho"])
+        op = st.sidebar.selectbox("Menu Cliente", ["Listar Produtos", "Meus Dados","inserir item no carrinho"])
+        if op == "Listar Produtos": ManterProdutoUI.listar()
         if op == "Meus Dados": PerfilClienteUI.main()
         if op == "inserir item no carrinho": ManterCarrinhoUI.main()
 
