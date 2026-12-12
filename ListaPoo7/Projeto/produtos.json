@@ -3,16 +3,16 @@
     "id": 4854721,
     "descricao": "Um Milh\u00e3o",
     "preco": 1000000.0,
-    "estoque": 9,
-    "id_categoria": 17320350,
+    "estoque": 10,
+    "id_categoria": 6797585,
     "imagem": "Assets/milho.jpg"
   },
   {
     "id": 19075569,
     "descricao": "Cofrinho de porquinho",
     "preco": 50.0,
-    "estoque": 3,
-    "id_categoria": 79871251,
+    "estoque": 10,
+    "id_categoria": 6797585,
     "imagem": "Assets/piggy.jpg"
   }
 ]

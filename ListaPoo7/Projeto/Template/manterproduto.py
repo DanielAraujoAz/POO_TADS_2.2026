@@ -57,7 +57,7 @@ class ManterProdutoUI:
             imagem = st.text_input("informe o caminho da nova imagem", op.get_imagem())
             if st.button("Atualizar"):
                 id = op.get_id()
-                Service.produto_atualizar(id, desc, preco, estoque, id_categoria)
+                Service.produto_atualizar(id, desc, preco, estoque, id_categoria, imagem)
                 st.success("produto atualizado com sucesso")
                 time.sleep(2)
                 st.rerun()

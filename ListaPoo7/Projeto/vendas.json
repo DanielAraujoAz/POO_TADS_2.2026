@@ -70,5 +70,32 @@
     "id_cliente": 97438258,
     "situacao_entrega": 1,
     "id_entregador": 0
+  },
+  {
+    "id": 86203994,
+    "data": "2026-12-12T14:59:00.629690",
+    "situacao": 0,
+    "total": 0,
+    "id_cliente": 97438258,
+    "situacao_entrega": 0,
+    "id_entregador": 0
+  },
+  {
+    "id": 53229008,
+    "data": "2026-12-12T14:51:54.792129",
+    "situacao": 1,
+    "total": 84999500.0,
+    "id_cliente": 97438258,
+    "situacao_entrega": 0,
+    "id_entregador": 98629157
+  },
+  {
+    "id": 56027058,
+    "data": "2026-12-12T14:51:15.963369",
+    "situacao": 1,
+    "total": 2000000.0,
+    "id_cliente": 97438258,
+    "situacao_entrega": 0,
+    "id_entregador": 98629157
   }
 ]
