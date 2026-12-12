@@ -21,3 +21,16 @@ class PerfilEntregadorUI:
             st.write(erro)
             time.sleep(2)
             st.rerun()
+
+    def se_demitir():
+        st.header("Se demitir")
+        Lista = Service.venda_listar()
+        if st.button("se demitir"):
+            for obj in Lista:
+                if obj.get_id_entregador() == st.session_state["usuario_id"]:
+                    Service.venda_atualizar(obj.get_id(),obj.get_data(),obj.get_situacao(),obj.get_total(),obj.get_id_cliente(),obj.get_situacao_entrega(),0)
+            Service.entregador_excluir(st.session_state["usuario_id"])
+            del st.session_state["usuario_email"]
+            del st.session_state["usuario_id"]
+            del st.session_state["usuario_tipo"]
+            st.rerun()                

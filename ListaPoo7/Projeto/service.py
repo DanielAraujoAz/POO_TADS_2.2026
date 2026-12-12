@@ -164,7 +164,7 @@ class Service:
     #-------------------------------------------------------------- 
 
     @staticmethod
-    def produto_inserir(desc, preco, estoque, id_categoria):
+    def produto_inserir(desc, preco, estoque, id_categoria, imagem):
         fim = 0
         Produtos = Service.produto_listar()
         for obj in Produtos:
@@ -172,7 +172,7 @@ class Service:
         id = randint(1,99999999)
         while fim == 0:
             if Service().produto_listar_id(id) == None:
-                obj = Produto(id ,desc, preco, estoque, id_categoria) 
+                obj = Produto(id ,desc, preco, estoque, id_categoria, imagem) 
                 ProdutoDAO().inserir(obj)
                 fim = 1
             else:
@@ -187,8 +187,8 @@ class Service:
         return ProdutoDAO().listar_id(id)
         
     @staticmethod
-    def produto_atualizar(id ,desc, preco, estoque, id_categoria):
-        obj = Produto(id ,desc, preco, estoque, id_categoria)
+    def produto_atualizar(id ,desc, preco, estoque, id_categoria, imagem):
+        obj = Produto(id ,desc, preco, estoque, id_categoria, imagem)
         ProdutoDAO().atualizar(obj)
 
     @staticmethod

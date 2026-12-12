@@ -77,7 +77,7 @@ class ManterEntregadorUI:
         Entregadores = Service.entregador_listar()
         Entregas = []
         for obj in Lista:
-            if obj.get_situacao_entrega() == 0:
+            if (obj.get_situacao_entrega() == 0) and (obj.get_id_entregador() == 0) and (obj.get_situacao_entrega() == 1):
                 Entregas.append(obj)
         if len(Entregas) == 0: st.write("Nenhuma Venda cadastrada")
         else:

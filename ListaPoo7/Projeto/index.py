@@ -21,21 +21,26 @@ class IndexUI:
 
     def menu_cliente():
         op = st.sidebar.selectbox("Menu Cliente", ["Listar Produtos", "Meus Dados","inserir item no carrinho"])
-        if op == "Listar Produtos": ManterProdutoUI.listar()
+        if op == "Listar Produtos": 
+            st.header("Lista de produtos")
+            ManterProdutoUI.listar()
         if op == "Meus Dados": PerfilClienteUI.main()
         if op == "inserir item no carrinho": ManterCarrinhoUI.main()
 
     def menu_visitante():
         op = st.sidebar.selectbox("Menu", ["Criar Conta","Listar Produtos", "Entrar","Entrar Entregador"])
         if op == "Criar Conta": ManterClienteUI.inserir()
-        if op == "Listar Produtos": ManterProdutoUI.listar()
+        if op == "Listar Produtos":
+            st.header("Lista de produtos") 
+            ManterProdutoUI.listar()
         if op == "Entrar": LoginUI.main()
         if op == "Entrar Entregador": LoginUI.login_entregador()
 
     def menu_entregador():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados","Entregas"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados","Entregas","Se demitir"])
         if op == "Meus Dados": PerfilEntregadorUI.main()
         if op == "Entregas": ManterCarrinhoEntregadorUI.main()
+        if op == "Se demitir": PerfilEntregadorUI.se_demitir()
 
 
     def sair_do_sistema():
