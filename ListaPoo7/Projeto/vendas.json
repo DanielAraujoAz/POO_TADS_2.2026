@@ -1,79 +1,16 @@
 [
   {
-    "id": 76581258,
-    "data": "2026-12-12T00:59:24.546693",
+    "id": 63309475,
+    "data": "2026-12-15T12:39:57.865356",
     "situacao": 1,
-    "total": 0,
-    "id_cliente": 97438258,
+    "total": 7000200.0,
+    "id_cliente": 1651496,
     "situacao_entrega": 1,
-    "id_entregador": 0
+    "id_entregador": 98629157
   },
   {
-    "id": 61342773,
-    "data": "2026-12-12T00:51:15.770321",
-    "situacao": 1,
-    "total": 1000000.0,
-    "id_cliente": 97438258,
-    "situacao_entrega": 1,
-    "id_entregador": 0
-  },
-  {
-    "id": 70827217,
-    "data": "2026-12-12T00:59:34.179645",
-    "situacao": 1,
-    "total": 1000000.0,
-    "id_cliente": 97438258,
-    "situacao_entrega": 1,
-    "id_entregador": 0
-  },
-  {
-    "id": 67114365,
-    "data": "2026-12-12T01:00:08.793378",
-    "situacao": 1,
-    "total": 350.0,
-    "id_cliente": 97438258,
-    "situacao_entrega": 1,
-    "id_entregador": 0
-  },
-  {
-    "id": 4082890,
-    "data": "2026-12-12T01:01:22.719958",
-    "situacao": 1,
-    "total": 0,
-    "id_cliente": 97438258,
-    "situacao_entrega": 1,
-    "id_entregador": 0
-  },
-  {
-    "id": 90974958,
-    "data": "2026-12-12T00:30:28.393509",
-    "situacao": 1,
-    "total": 1000150.0,
-    "id_cliente": 97438258,
-    "situacao_entrega": 1,
-    "id_entregador": 0
-  },
-  {
-    "id": 11084706,
-    "data": "2026-12-12T00:32:31.556484",
-    "situacao": 1,
-    "total": 100.0,
-    "id_cliente": 97438258,
-    "situacao_entrega": 1,
-    "id_entregador": 0
-  },
-  {
-    "id": 78143895,
-    "data": "2026-12-12T00:32:56.471151",
-    "situacao": 1,
-    "total": 1000000.0,
-    "id_cliente": 97438258,
-    "situacao_entrega": 1,
-    "id_entregador": 0
-  },
-  {
-    "id": 86203994,
-    "data": "2026-12-12T14:59:00.629690",
+    "id": 77288455,
+    "data": "2026-12-15T12:52:05.030455",
     "situacao": 0,
     "total": 0,
     "id_cliente": 97438258,
@@ -81,21 +18,75 @@
     "id_entregador": 0
   },
   {
-    "id": 53229008,
-    "data": "2026-12-12T14:51:54.792129",
+    "id": 68835637,
+    "data": "2026-12-15T12:46:21.408574",
+    "situacao": 0,
+    "total": 4000000.0,
+    "id_cliente": 87862582,
+    "situacao_entrega": 0,
+    "id_entregador": 0
+  },
+  {
+    "id": 6233674,
+    "data": "2026-12-15T12:40:42.567850",
+    "situacao": 0,
+    "total": 977000000.0,
+    "id_cliente": 1651496,
+    "situacao_entrega": 0,
+    "id_entregador": 0
+  },
+  {
+    "id": 1459785,
+    "data": "2026-12-15T12:47:38.256866",
     "situacao": 1,
-    "total": 84999500.0,
+    "total": 250.0,
     "id_cliente": 97438258,
     "situacao_entrega": 0,
     "id_entregador": 98629157
   },
   {
-    "id": 56027058,
-    "data": "2026-12-12T14:51:15.963369",
+    "id": 55740953,
+    "data": "2026-12-15T12:48:18.787976",
     "situacao": 1,
-    "total": 2000000.0,
+    "total": 1000000.0,
     "id_cliente": 97438258,
     "situacao_entrega": 0,
+    "id_entregador": 98629157
+  },
+  {
+    "id": 11492634,
+    "data": "2026-12-15T12:49:57.582947",
+    "situacao": 1,
+    "total": 2850.0,
+    "id_cliente": 97438258,
+    "situacao_entrega": 0,
+    "id_entregador": 98629157
+  },
+  {
+    "id": 79284379,
+    "data": "2026-12-15T12:36:14.030260",
+    "situacao": 1,
+    "total": 1000000.0,
+    "id_cliente": 87862582,
+    "situacao_entrega": 0,
+    "id_entregador": 98629157
+  },
+  {
+    "id": 38884252,
+    "data": "2026-12-15T12:41:07.250888",
+    "situacao": 1,
+    "total": 350.0,
+    "id_cliente": 87862582,
+    "situacao_entrega": 0,
+    "id_entregador": 98629157
+  },
+  {
+    "id": 89200212,
+    "data": "2026-12-15T12:37:44.950792",
+    "situacao": 1,
+    "total": 5000000.0,
+    "id_cliente": 87862582,
+    "situacao_entrega": 1,
     "id_entregador": 98629157
   }
 ]

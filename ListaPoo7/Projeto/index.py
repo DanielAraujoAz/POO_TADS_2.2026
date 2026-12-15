@@ -48,6 +48,8 @@ class IndexUI:
             del st.session_state["usuario_email"]
             del st.session_state["usuario_id"]
             del st.session_state["usuario_tipo"]
+            if "venda_id" in st.session_state:
+                del st.session_state["venda_id"]
             st.rerun()
   
     def sidebar():

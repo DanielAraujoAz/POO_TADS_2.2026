@@ -26,9 +26,6 @@ class ManterCarrinhoUI:
                 if "venda_id" not in st.session_state:
                     obj = Service.venda_inserir(datetime.datetime.today(), id_cliente) 
                     st.session_state["venda_id"] = obj.get_id()
-                else:                    
-                    obj = Service.venda_inserir(datetime.datetime.today(), id_cliente)
-                    st.session_state["venda_id"] = obj.get_id()
             else:                    
                 obj = Service.venda_inserir(datetime.datetime.today(), id_cliente)
                 st.session_state["venda_id"] = obj.get_id()
@@ -42,7 +39,7 @@ class ManterCarrinhoUI:
         preco = op.get_preco()
         id_produto = op.get_id()
         id_venda = st.session_state["venda_id"]
-        if st.button("comprar"):
+        if st.button("inserir"):
             try:
                 Service.vendaitem_inserir(qtd, preco, id_venda, id_produto)
                 st.success("Produto inserido com sucesso")
@@ -108,22 +105,25 @@ class ManterCarrinhoUI:
         for ii in xx:
             if (ii.get_id_cliente() == st.session_state["usuario_id"]) and (ii.get_situacao() == 1):
                 compras.append(ii)
-        op = st.selectbox("Compras", compras)
-        x = Service.vendaitem_listar()
-        vendaitens = []
-        for i in x:
-            if i.get_id_venda() == op.get_id():
-                vendaitens.append(i)
-        st.write("Itens na compra:")
-        for j in vendaitens:
-            obj = Service.produto_listar_id(j.get_id_produto())
-            st.write(f"descricao = {obj.get_descricao()}")
-            st.write(f"preco = {obj.get_preco()}")
-            st.write(f"estoque = {obj.get_estoque()}")
-            st.write(f"itens comprados = {j.get_qtd()}")
-            id_categoria = obj.get_id_categoria()
-            st.write(f"categoria = {Service.categoria_listar_id(id_categoria).get_descricao()}")
-            st.image(obj.get_imagem(),width=250)     
+        if compras == []:
+            st.write("nenhuma compra")
+        else:
+            op = st.selectbox("Compras", compras)
+            x = Service.vendaitem_listar()
+            vendaitens = []
+            for i in x:
+                if i.get_id_venda() == op.get_id():
+                    vendaitens.append(i)
+            st.write("Itens na compra:")
+            for j in vendaitens:
+                obj = Service.produto_listar_id(j.get_id_produto())
+                st.write(f"descricao = {obj.get_descricao()}")
+                st.write(f"preco = {obj.get_preco()}")
+                st.write(f"estoque = {obj.get_estoque()}")
+                st.write(f"itens comprados = {j.get_qtd()}")
+                id_categoria = obj.get_id_categoria()
+                st.write(f"categoria = {Service.categoria_listar_id(id_categoria).get_descricao()}")
+                st.image(obj.get_imagem(),width=250)     
             
     def lista_vendas():
         compras = Service.venda_listar()
